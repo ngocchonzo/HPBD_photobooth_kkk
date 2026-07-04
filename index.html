@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎂 Happy Birthday Còi! 🎂</title>
+  <meta name="description" content="Một tấm thiệp sinh nhật đặc biệt dành riêng cho Còi 🎂"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== SCREEN 1: LANDING ===== -->
+  <div id="screen-landing" class="screen active">
+    <div class="confetti-container" id="confetti1"></div>
+    <div class="landing-content">
+      <div class="stars-deco">✨ ⭐ 🌟 ✨ ⭐</div>
+      <h1 class="landing-title">Happy Birthday!</h1>
+      <p class="landing-sub">Có một bất ngờ đang chờ bạn 🎁</p>
+      <div class="envelope" id="envelope" onclick="goToCard()">
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="envelope-heart">💌</div>
+        </div>
+        <p class="envelope-hint">Click để mở thiệp nhé!</p>
+      </div>
+    </div>
+    <div class="floating-elements">
+      <span class="float-el" style="--i:1">🌸</span>
+      <span class="float-el" style="--i:2">💖</span>
+      <span class="float-el" style="--i:3">🌷</span>
+      <span class="float-el" style="--i:4">🎀</span>
+      <span class="float-el" style="--i:5">✿</span>
+      <span class="float-el" style="--i:6">🦋</span>
+      <span class="float-el" style="--i:7">🌺</span>
+      <span class="float-el" style="--i:8">💝</span>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 2: CARD ===== -->
+  <div id="screen-card" class="screen">
+    <div class="confetti-container" id="confetti2"></div>
+
+    <div class="card-scene">
+
+      <!-- SPREAD 1: Cover (full width) -->
+      <div class="card-spread" id="spread-cover">
+        <div class="spread-cover">
+          <div class="cover-sparkles">✨ 🌟 ✨</div>
+          <h2 class="cover-title">Happy<br/>Birthday!</h2>
+          <div class="cover-flowers">🌸 🌷 🌸</div>
+          <p class="cover-hint">Click để lật thiệp →</p>
+        </div>
+      </div>
+
+      <!-- SPREAD 2: Inner (left = message, right = cake) -->
+      <div class="card-spread hidden" id="spread-inner">
+        <div class="spread-inner-left">
+          <div class="inner-message">
+            <div class="msg-deco">🎉 🎊 🎉</div>
+            <h2 class="msg-name">Happy Birthday<br/><span class="name-highlight">Còi</span> 🎂</h2>
+            <p class="msg-wish">
+              Chúc Còi một ngày sinh nhật<br/>
+              thật vui vẻ và hạnh phúc nhóeee! 🌟<br/>
+              
+            </p>
+            <p class="msg-wish-en"><em>"Wish you all the best!!"</em></p>
+            <div class="msg-deco-bottom">💖 💐 💖</div>
+          </div>
+        </div>
+        <div class="spread-inner-right">
+          <div class="cake-display">
+            <img src="cake.png" alt="Birthday Cake" class="cake-img"/>
+            <p class="cake-label">🕯️ Make a wish! 🕯️</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPREAD 3: Final page (full width) -->
+      <div class="card-spread hidden" id="spread-final">
+        <div class="spread-final">
+          <p class="final-teaser">Chưa hết đâu... 🤭</p>
+          <div class="click-me-btn" id="clickMeBtn" onclick="goToCamera()">
+            <span>🎁 Click me! 🎁</span>
+          </div>
+          <p class="final-hint">Còn một bất ngờ nho nhỏ nữa đấy~</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="page-counter" id="pageCounter">Click thiệp để lật ✨</div>
+  </div>
+
+  <!-- ===== SCREEN 3: CAMERA / PHOTO BOOTH ===== -->
+  <div id="screen-camera" class="screen">
+    <div class="camera-container">
+      <h2 class="camera-title">📸 Photo Booth Sinh Nhật 📸</h2>
+      <p class="camera-sub">Chụp một tấm hình kỷ niệm nhé! 🎂</p>
+
+      <div class="photo-booth-wrapper">
+        <div class="frame-wrapper">
+          <div class="frame-top-deco">🎂 🎈 ✨ 🌸 🎉 🎊 🎀 💖 🎂</div>
+          <div class="frame-body">
+            <div class="frame-side left-deco">
+              <span>🌸</span><span>🌷</span><span>🌸</span>
+              <span>💖</span><span>🌺</span><span>💐</span>
+            </div>
+            <div class="video-area">
+              <video id="videoFeed" autoplay playsinline></video>
+              <canvas id="photoCanvas" style="display:none;"></canvas>
+              <div class="video-overlay-corners">
+                <span class="corner tl">🌸</span>
+                <span class="corner tr">🌸</span>
+                <span class="corner bl">🌸</span>
+                <span class="corner br">🌸</span>
+              </div>
+            </div>
+            <div class="frame-side right-deco">
+              <img src="cake_candle.png" alt="cake with candles" class="frame-cake-img"/>
+            </div>
+          </div>
+          <div class="frame-bottom-deco">🎂 🎈 ✨ 🌸 🎉 🎊 🎀 💖 🎂</div>
+          <div class="frame-caption">Happy Birthday Còi! 🎂</div>
+        </div>
+      </div>
+
+      <div class="countdown-display" id="countdownDisplay" style="display:none;">
+        <span id="countdownNumber">3</span>
+      </div>
+
+      <div class="camera-controls">
+        <button class="btn-capture" id="btnCapture" onclick="startCountdown()">
+          📷 Chụp hình nào!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 4: PHOTO RESULT ===== -->
+  <div id="screen-result" class="screen">
+    <div class="result-container">
+      <div class="result-header">
+        <h2 class="result-title">🌟 Tấm hình kỷ niệm của bạn! 🌟</h2>
+        <div class="result-deco">🎂 Happy Birthday Còi! 🎂</div>
+      </div>
+      <div class="result-frame-wrapper">
+        <div class="result-frame-top">🎈 🌸 ✨ 🎉 🎀 💖 🎊 🌷 🎈</div>
+        <div class="result-photo-area">
+          <canvas id="finalCanvas"></canvas>
+        </div>
+        <div class="result-frame-bottom">🎈 🌸 ✨ 🎉 🎀 💖 🎊 🌷 🎈</div>
+        <div class="result-stamp">📅 <span id="photoDate"></span></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn-download" onclick="downloadPhoto()">💾 Lưu ảnh về máy</button>
+        <button class="btn-retake" onclick="retakePhoto()">🔄 Chụp lại</button>
+      </div>
+      <p class="result-footer">Chúc bạn một ngày sinh nhật thật hạnh phúc! 💖</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
